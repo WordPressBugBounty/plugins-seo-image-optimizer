@@ -28,7 +28,7 @@ $wl_wsio_options = weblizar_wsio_get_options(); ?>
 										echo esc_attr( "checked='checked'" );
 									}
 									?>
-																									id="wsio_override_title_value" name="wsio_override_title_value">
+									id="wsio_override_title_value" name="wsio_override_title_value">
 								</div>
 							</div>
 							<div class="row">

@@ -30,35 +30,20 @@ if (isset($_POST['weblizar_wsio_settings_save_section_general'])) {
             echo esc_html($wl_wsio_options['wsio_override_alt_custom_value'] = sanitize_text_field($_POST['wsio_override_alt_custom_value']));
         }
         
-        $i = 0;
-        if( isset( $_POST['wsio_alt_attribute_value'] ) ){
-            foreach ($_POST['wsio_alt_attribute_value'] as $wsio_alt_attribute_value) {
-                if ($wsio_alt_attribute_value != '') {
-                    $value_get[$i] = $wsio_alt_attribute_value;
+        $allowed_tags = array( '%site_name', '%name', '%title', '%category', '%tags' );
+        foreach ( array( 'wsio_alt_attribute_value', 'wsio_title_tag_value' ) as $multi_field ) {
+            if ( isset( $_POST[ $multi_field ] ) && is_array( $_POST[ $multi_field ] ) ) {
+                $selected_values = array();
+                foreach ( $_POST[ $multi_field ] as $item ) {
+                    $tag = wp_unslash( $item );
+                    if ( in_array( $tag, $allowed_tags, true ) ) {
+                        $selected_values[] = $tag;
+                    }
                 }
-                $i++;
+                $wl_wsio_options[ $multi_field ] = ! empty( $selected_values ) ? $selected_values : null;
+            } else {
+                $wl_wsio_options[ $multi_field ] = null;
             }
-            if (isset($wl_wsio_options['wsio_alt_attribute_value'])) {
-                $wl_wsio_options['wsio_alt_attribute_value'] = $value_get;
-            }
-        }else{
-            $_POST['wsio_alt_attribute_value'] = null;
-        }
-
-        $j = 0;
-        if( isset( $_POST['wsio_title_tag_value'] ) ){
-            foreach ($_POST['wsio_title_tag_value'] as $wsio_title_tag_value) {
-                if ($wsio_title_tag_value != '') {
-                    $user_get_id[$j] = $wsio_title_tag_value;
-                }
-                $j++;
-            }
-        }else{
-            $_POST['wsio_title_tag_value'] = null;
-        }    
-
-        if( isset( $user_get_id ) ){
-            $wl_wsio_options['wsio_title_tag_value'] = $user_get_id;
         }
 
         update_option('weblizar_wsio_options', stripslashes_deep($wl_wsio_options));

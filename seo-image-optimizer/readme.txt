@@ -3,8 +3,8 @@ Contributors: weblizar
 Donate link: https://www.weblizar.com
 Tags: Image Optimization, SEO, Compress Images, WordPress SEO, Resize Images
 Requires at least: 7.4
-Tested up to: 7.1
-Stable tag: 1.4.6
+Tested up to: 7.2
+Stable tag: 1.4.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,10 @@ Please use WordPress support forum to ask any query regarding any issue.
 5. SEO Image Compress Settings
 
 == Changelog ==
+
+= 1.4.7 =[26-12-2026]
+* Setting save bug fixed.
+* Tested upto wordpress 7.2
 
 = 1.4.6 =[11-09-2026]
 * Tested upto wordpress 7.1
